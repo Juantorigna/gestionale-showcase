@@ -1,0 +1,168 @@
+/* ═══════════════════════════════════════════════════════════
+   login.css — Area Camper Demo | Gestionale
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Reset & box model ───────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Body / layout ───────────────────────────────────────── */
+body {
+    font-family: Arial, sans-serif;
+    background-color: navy;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ── Top banner ──────────────────────────────────────────── */
+.header {
+    width: 100%;
+    background-color: #FFD700;
+    padding: 18px 0;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: navy;
+    margin-bottom: 32px;
+    letter-spacing: 0.03em;
+}
+
+/* ── Login card ──────────────────────────────────────────── */
+.login-container {
+    background-color: #ffffff;
+    color: navy;
+    padding: 32px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    width: 100%;
+    max-width: 380px;
+}
+
+h1 {
+    font-size: 22px;
+    text-align: center;
+    color: #FFD700;
+    margin-bottom: 20px;
+    letter-spacing: 0.04em;
+}
+
+/* ── Form elements ───────────────────────────────────────── */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+    color: navy;
+    margin-top: 14px;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="password"] {
+    padding: 10px 12px;
+    width: 100%;
+    border: 1.5px solid #003399;
+    border-radius: 5px;
+    font-size: 15px;
+    color: navy;
+    background: #f5f8ff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #FFD700;
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.35);
+    background: #fff;
+}
+
+/* ── Password wrapper & toggle ───────────────────────────── */
+.pw-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.pw-wrapper input[type="password"],
+.pw-wrapper input[type="text"] {
+    padding-right: 46px;   /* room for the eye button */
+}
+
+.pw-toggle-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    padding: 4px 6px;
+    color: navy;
+    border-radius: 4px;
+    transition: background 0.15s;
+}
+
+.pw-toggle-btn:hover,
+.pw-toggle-btn:focus-visible {
+    background: rgba(0, 0, 128, 0.08);
+    outline: 2px solid #FFD700;
+}
+
+/* ── Submit button ───────────────────────────────────────── */
+.btn-login {
+    margin-top: 22px;
+    padding: 11px 0;
+    width: 100%;
+    background-color: #FFD700;
+    color: navy;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-login:hover {
+    background-color: #FFC107;
+}
+
+.btn-login:focus-visible {
+    outline: 3px solid #003399;
+    outline-offset: 2px;
+}
+
+/* ── Error message ───────────────────────────────────────── */
+.error-msg {
+    background: #fdecea;
+    color: #c0392b;
+    border: 1.5px solid #f5c6c6;
+    border-radius: 5px;
+    padding: 9px 13px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* ── Responsive tweak ────────────────────────────────────── */
+@media (max-width: 440px) {
+    .login-container {
+        padding: 24px 20px;
+        border-radius: 0;
+        box-shadow: none;
+        max-width: 100%;
+    }
+}

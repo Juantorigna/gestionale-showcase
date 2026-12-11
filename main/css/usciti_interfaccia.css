@@ -1,0 +1,364 @@
+/* ============================================================
+   usciti_interfaccia.css — Gestionale
+   Primary colour: #dc3545 (red) — consistent with v3 Usciti.
+   ============================================================ */
+
+/* ── CSP-safe visibility utility ──────────────────────────
+   All show/hide via classList.toggle('js-hidden').
+   No element.style writes anywhere — satisfies style-src 'self'.
+   !important overrides any display value set by other rules
+   (e.g. flex on .date-search-row or .modal).
+   ─────────────────────────────────────────────────────── */
+.js-hidden {
+    display: none !important;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+/* ============================================================
+   Dashboard container
+   ============================================================ */
+.dashboard-container {
+    max-width: 99%;
+    min-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    color: #333;
+}
+
+/* ============================================================
+   Navigation buttons — left row
+   ============================================================ */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 0;
+}
+
+.navigation-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: opacity .2s;
+}
+.navigation-btn:hover { opacity: .85; }
+
+.navigation-btn.registrati        { background-color: #4CAF50; color: #fff; }
+.navigation-btn.prenotazioni       { background-color: #007BFF; color: #fff; }
+.navigation-btn.usciti             { background-color: #dc3545; color: #fff; }
+.navigation-btn.mappa              { background-color: orange;  color: #fff; }
+.navigation-btn.stanziali          { background-color: #FED000; color: #000; }
+.navigation-btn.rimessaggi         { background-color: #932093; color: #fff; }
+
+/* ── Right-aligned "new record" buttons ─── */
+.right-aligned-buttons {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: -36px;
+    margin-bottom: 16px;
+}
+
+.navigation-btn.nuova-registrazione { background-color: #4CAF50; color: #fff; }
+.navigation-btn.nuova-prenotazione  { background-color: #007BFF; color: #fff; }
+.navigation-btn.nuovo-stanziale     { background-color: #FED000; color: #000; }
+.navigation-btn.nuovo-rimessaggio   { background-color: #932093; color: #fff; }
+
+/* ============================================================
+   Search bar
+   ============================================================ */
+.search-bar {
+    margin: 16px 0;
+}
+
+.search-bar input[type="search"],
+.search-bar input[type="date"] {
+    width: 100%;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #333;
+    background-color: #f8f8f8;
+    transition: border-color .2s, box-shadow .2s;
+}
+.search-bar input:focus {
+    border-color: #0056b3;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0,86,179,.25);
+}
+
+/* Date search row — flex container for date input + button */
+.date-search-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.date-search-row input[type="date"] {
+    width: auto;
+    margin-bottom: 0;
+}
+
+/* "Cerca" button inside date search row */
+#cercaSingolo {
+    padding: 8px 14px;
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s;
+    white-space: nowrap;
+}
+#cercaSingolo:hover {
+    background-color: #b02a37;
+}
+
+/* ============================================================
+   Client table
+   ============================================================ */
+.client-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.client-table th,
+.client-table td {
+    border: 2px solid #fff;
+    text-align: center;
+    padding: 4px 6px;
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+/* Usciti: red header */
+.client-table thead th {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.client-table tbody tr:nth-child(odd)  { background-color: #FCF4A3; }
+.client-table tbody tr:nth-child(even) { background-color: #d2d3d8; }
+.client-table tbody tr:hover           { background-color: #ffe082; }
+
+/* Column-header search toggle buttons */
+.header-button {
+    background: #fff;
+    border: none;
+    color: #dc3545;
+    font-size: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 6px 10px;
+    width: 100%;
+    border-radius: 4px;
+    transition: background-color .15s;
+}
+.header-button:hover { background-color: #e8e8e8; }
+
+/* ============================================================
+   Table action buttons
+   ============================================================ */
+.fai-rientrare-btn {
+    background-color: orange;
+    color: #000;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: opacity .2s;
+}
+.fai-rientrare-btn:hover { opacity: .85; }
+
+.auto-btn {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 13px;
+    cursor: default;
+    margin-bottom: 4px;
+    display: block;
+    width: 100%;
+}
+
+.leggi-btn {
+    background-color: #007BFF;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    display: block;
+    width: 100%;
+    margin-top: 3px;
+    transition: opacity .2s;
+}
+.leggi-btn:hover { opacity: .85; }
+
+/* Remove default margin on forms inside cells */
+td form { margin: 0; }
+
+/* ============================================================
+   Shared modal base
+   ============================================================ */
+.modal {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: rgba(0,0,0,.45);
+    overflow: auto;
+}
+
+.modal .modal-content {
+    background-color: #fefefe;
+    margin: 12% auto;
+    padding: 24px;
+    border: 1px solid #888;
+    width: min(80%, 600px);
+    border-radius: 8px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+.close:hover { color: #333; }
+
+/* ============================================================
+   Rientrare modal overrides
+   ============================================================ */
+/* Centred, more compact box */
+.modal-content.rientrare-content {
+    width: min(90%, 400px);
+    margin: 15% auto;
+    text-align: center;
+}
+
+.rientrare-content h2 {
+    margin: 0 0 10px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.rientrare-name {
+    font-size: 15px;
+    font-style: italic;
+    color: #555;
+    margin-bottom: 20px;
+    min-height: 1.2em;
+}
+
+/* Two destination buttons side by side */
+.rientrare-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+#rientrareRegistrati {
+    background-color: #4CAF50;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .2s;
+}
+#rientrareRegistrati:hover { opacity: .85; }
+
+#rientrareStanziali {
+    background-color: #FED000;
+    color: #000;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .2s;
+}
+#rientrareStanziali:hover { opacity: .85; }
+
+#rientrareCancel {
+    background-color: #6c757d;
+    color: #fff;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .2s;
+}
+#rientrareCancel:hover { opacity: .85; }
+
+/* ============================================================
+   Load-more button
+   ============================================================ */
+.load-more-btn {
+    display: block;
+    margin: 24px auto;
+    padding: 11px 26px;
+    font-size: 15px;
+    font-weight: 600;
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+.load-more-btn:hover {
+    background-color: #fff;
+    color: #dc3545;
+    outline: 2px solid #dc3545;
+}

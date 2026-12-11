@@ -1,0 +1,436 @@
+/* ============================================================
+   bUI.css — Blocco Date configuration form styles
+   Location : main/css/bUI.css
+   Version  : 4.1
+
+   Visibility strategy:
+     • .js-hidden — elements hidden before JS runs (class-based)
+     • el.hidden  — runtime show/hide via the DOM hidden attribute;
+                    paired with :not([hidden]) display rules below.
+       Both satisfy style-src 'self' (no inline style= writes).
+   ============================================================ */
+
+/* ── CSP-safe visibility utility ───────────────────────── */
+.js-hidden {
+    display: none !important;
+}
+
+/* ── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* ── Base ──────────────────────────────────────────────── */
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+/* ── Form container ────────────────────────────────────── */
+.form-container {
+    background-color: #fff;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 700px;
+}
+
+.form-container h1 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    color: #333;
+    margin-bottom: 16px;
+}
+
+/* ── Back button ───────────────────────────────────────── */
+.back-btn {
+    cursor: pointer;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    background-color: #6c757d;
+    color: #fff;
+    margin-bottom: 20px;
+    transition: opacity .2s;
+}
+.back-btn:hover {
+    opacity: .85;
+}
+
+/* ── Form sections ─────────────────────────────────────── */
+.form-section {
+    margin-bottom: 22px;
+}
+
+.form-section label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* ── Input row: inputs + add button ────────────────────── */
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-pair {
+    display: flex;
+    flex: 1;
+    gap: 10px;
+}
+
+.date-time-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+    background-color: #fff;
+    color: #333;
+}
+.date-time-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 4px rgba(0, 123, 255, .25);
+}
+
+/* ── Add button ────────────────────────────────────────── */
+.time-toggle-btn {
+    background: none;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 6px 10px;
+    flex-shrink: 0;
+    line-height: 1;
+    transition: border-color .2s, background-color .2s;
+}
+.time-toggle-btn:hover {
+    border-color: #7f5af0;
+}
+.time-toggle-btn.active {
+    border-color: #7f5af0;
+    background-color: #f0ebff;
+}
+
+.add-btn {
+    background-color: #7f5af0;
+    color: #fff;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color .2s, transform .15s;
+}
+.add-btn:hover {
+    background-color: #6246ea;
+    transform: scale(1.05);
+}
+
+/* ── Submit button ─────────────────────────────────────── */
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color .2s;
+}
+.submit-btn:hover {
+    background-color: #0056b3;
+}
+.submit-btn:focus {
+    outline: 0;
+}
+
+/* ── JSON display (entries list above inputs) ──────────── */
+.json-display {
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.json-entry {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+}
+
+.json-entry .remove-entry {
+    color: #dc3545;
+    font-weight: bold;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0 4px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.json-entry .remove-entry:hover {
+    opacity: .7;
+}
+
+/* ── Custom multi-select dropdown ──────────────────────── */
+.dropdown {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.dropdown-selected {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+    background-color: #fff;
+    cursor: pointer;
+    color: #333;
+}
+
+.dropdown-options {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px 4px 0 0;
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 900;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+
+    /* Hidden by default — toggled via .show class in JS */
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, visibility .2s ease;
+}
+
+.dropdown-options.show {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+}
+
+.dropdown-options div {
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.dropdown-options div:hover {
+    background-color: #f1f1f1;
+}
+.dropdown-options div.selected {
+    background-color: #007bff;
+    color: #fff;
+}
+
+/* ════════════════════════════════════════════════════════════
+   Date / Time picker modal
+   Hidden via the hidden attribute.
+   JS writes el.hidden = false → attribute removed →
+   :not([hidden]) selectors below activate.
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Backdrop ──────────────────────────────────────────── */
+#datePickerBackdrop {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+#datePickerBackdrop:not([hidden]) {
+    display: block;
+}
+
+/* ── Picker panel ──────────────────────────────────────── */
+#datePicker {
+    flex-direction: column;
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -20%);
+    z-index: 1001;
+    width: 340px;
+}
+#datePicker:not([hidden]) {
+    display: flex;
+}
+
+/* Calendar */
+#calendar {
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+#calendarTable,
+.calendar-header,
+.time-picker,
+#datePicker button[type=button] {
+    width: 100%;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.calendar-header button {
+    cursor: pointer;
+    padding: 6px 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: #fff;
+}
+.calendar-header button:hover {
+    background-color: #0056b3;
+}
+
+#calendarTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#calendarTable td,
+#calendarTable th {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #000;
+    cursor: pointer;
+}
+#calendarTable th {
+    background-color: #f0f0f0;
+    font-size: 13px;
+}
+
+/* ── Time picker ───────────────────────────────────────
+   No standalone display rule on .time-picker — it would
+   override the browser's [hidden] { display: none } and
+   make the time section always visible.
+   Display is set ONLY via the :not([hidden]) selector.
+   ──────────────────────────────────────────────────── */
+#timePicker:not([hidden]) {
+    display: flex;
+    justify-content: space-between;
+}
+
+.time-section {
+    flex: 1;
+    height: 200px;
+    overflow-y: auto;
+    font-size: 28px;
+    text-align: center;
+}
+
+.time-item {
+    padding: 8px;
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+}
+.time-item:hover {
+    background-color: #e8e8e8;
+}
+
+/* ── Shared selected state ─────────────────────────────── */
+.selected {
+    background-color: #007bff;
+    color: #fff;
+}
+
+/* ── Picker warning ────────────────────────────────────── */
+#pickerWarning {
+    color: #dc3545;
+    margin: 10px 0;
+    font-weight: bold;
+    text-align: center;
+    font-size: 14px;
+}
+#pickerWarning:not([hidden]) {
+    display: block;
+}
+
+/* ── Close / confirm button inside picker ──────────────── */
+#closeDatePicker {
+    cursor: pointer;
+    padding: 10px 14px;
+    font-size: 16px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: #fff;
+    width: 100%;
+}
+#closeDatePicker:hover {
+    background-color: #0056b3;
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .form-container {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .input-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .input-pair {
+        flex-direction: column;
+    }
+
+    .add-btn {
+        align-self: flex-start;
+    }
+
+    #datePicker {
+        width: 95%;
+        top: 10%;
+        transform: translate(-50%, -10%);
+    }
+}

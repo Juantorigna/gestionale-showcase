@@ -1,0 +1,315 @@
+/* ============================================================
+   fai_entrare.css — Gestionale
+   Layout is identical to edit.css.
+
+   CSP-safe show/hide strategy (no element.style writes):
+     • #datePicker and #datePickerBackdrop use the HTML `hidden`
+       attribute.  CSS :not([hidden]) rules provide the visible
+       display mode (flex / block).
+     • #amountSection / #amountAdvanceSection use the HTML
+       `hidden` attribute (set by PHP), toggled via el.hidden
+       in JS — that is a DOM attribute, not a style write.
+   ============================================================ */
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    margin: 0;
+    min-height: 100vh;
+    background-color: #B7DFB9;   /* same as registra.css: this page continues the registration */
+}
+
+/* Registration-code display field */
+.readonly-code {
+    background-color: #f3f3f3;
+    border: 1px solid #d3d3d3;
+}
+
+.form-section {
+    margin-bottom: 20px;
+    max-width: 500px;
+    width: 100%;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.date-time-input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 200px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+/* ── Date picker backdrop ──────────────────────────────────
+   Starts hidden via the HTML `hidden` attribute (set in PHP).
+   JS uses el.hidden = false / true — a DOM attribute write,
+   NOT a style write, so it satisfies style-src 'self'.
+   ─────────────────────────────────────────────────────── */
+#datePickerBackdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+#datePickerBackdrop:not([hidden]) {
+    display: block;
+}
+
+/* ── Date picker panel ─────────────────────────────────────
+   Same hidden-attribute strategy as the backdrop.
+   ─────────────────────────────────────────────────────── */
+#datePicker {
+    flex-direction: column;
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -20%);
+    z-index: 1001;
+    width: 340px;
+}
+
+#datePicker:not([hidden]) {
+    display: flex;
+}
+
+#calendar {
+    margin-bottom: 10px;
+    width: 340px;
+}
+
+#calendarTable,
+.calendar-header,
+.time-picker,
+#datePicker button[type=button] {
+    width: 100%;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td,
+th {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #000;
+    cursor: pointer;
+}
+
+.time-picker {
+    display: flex;
+    justify-content: space-between;
+}
+
+.time-section {
+    flex: 1;
+    overflow-y: auto;
+    height: 200px;
+    align-items: center;
+    font-size: 30px;
+}
+
+.time-item {
+    padding: 8px;
+    cursor: pointer;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.selected {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.form-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 90%;
+}
+
+.date-time-section {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 500px;
+}
+
+.date-time-container {
+    flex: 1;
+    margin-right: 10px;
+}
+
+.date-time-container:last-child {
+    margin-right: 0;
+}
+
+input[type=number],
+input[type=text],
+input[type=email],
+select {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+button {
+    cursor: pointer;
+    padding: 8px 12px;
+    font-size: 16px;
+    margin: 5px 0;
+    border: none;
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 5px;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+button:focus {
+    outline: 0;
+}
+
+#datePicker button[type=button] {
+    margin-top: 10px;
+    width: 100%;
+}
+
+.checkboxes-container {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+}
+
+.checkbox-container {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+}
+
+.checkboxes-container > .form-section,
+.checkbox-container > .form-section {
+    margin-right: 0;
+}
+
+/* Notes box */
+.notes-box {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+}
+
+/* ── Error message ─────────────────────────────────────── */
+.error-msg {
+    background: #fdecea;
+    color: #c0392b;
+    border: 1.5px solid #f5c6c6;
+    border-radius: 5px;
+    padding: 9px 13px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    line-height: 1.4;
+    max-width: 500px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ── Form layout ───────────────────────────────────────── */
+#faiEntrareForm {
+    width: 100%;
+    max-width: 500px;
+}
+
+#faiEntrareForm > button[type=submit] {
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .form-section {
+        max-width: 100%;
+    }
+
+    #faiEntrareForm {
+        max-width: 100%;
+    }
+
+    .date-time-section {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 100%;
+    }
+
+    .date-time-container {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .date-time-input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    input, select, button {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    button {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .checkboxes-container,
+    .checkbox-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

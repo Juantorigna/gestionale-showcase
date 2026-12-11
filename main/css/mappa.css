@@ -1,0 +1,779 @@
+/* ============================================================
+   mappa.css — Campsite pitch map   v4.1
+   ============================================================ */
+
+/* ── Layout ─────────────────────────────────────────────────── */
+#campingMap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px;
+    align-items: flex-start;
+    width: 1450px;
+    min-width: 1000px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    position: relative;
+}
+
+.top-row-container {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+#topRow {
+    display: flex;
+    gap: 2px;
+    margin-right: 500px;
+    margin-bottom: 85px;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-top: -50px;
+}
+
+/* ── Base pitch ─────────────────────────────────────────────── */
+.pitch,
+.top-pitch {
+    width: 64.7px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid #333;
+    font-size: 14px;
+    text-align: center;
+    overflow: hidden;
+    background-color: #add8e6; /* default: free */
+    transition: background-color 0.2s;
+}
+
+/* Each word of a guest name on its own line */
+.pitch-name-part {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    word-break: break-word;
+    max-width: 100%;
+    align-self: flex-start;
+    text-align: left;
+}
+
+/* ── Column-specific pitch dimensions ───────────────────────── */
+.column_one .pitch,
+.column_three .pitch,
+.column_five .pitch {
+    height: 166px;
+    width: 78px;
+}
+
+.column_two .pitch,
+.column_four .pitch,
+.column_six .pitch {
+    width: 100px;
+    height: 72.3px;
+    margin-right: 105px;
+}
+
+.column_seven .pitch {
+    width: 100px;
+    height: 64.7px;
+    margin-left: 105px;
+}
+
+/* ── Column 7 absolute positioning ─────────────────────────── */
+.column_seven {
+    position: absolute;
+    top: 110px;
+    right: 350px;
+    margin-top: 0;
+}
+
+/* ── Pitch states (set via data-pitch-state attribute) ──────── */
+
+/* Currently arriving today (guest expected later today) */
+.pitch[data-pitch-state="arriving-today"] {
+    background-color: rgba(0, 255, 0, 0.6);
+}
+
+/* Departing today */
+.pitch[data-pitch-state="departing-today"] {
+    background-color: rgba(255, 165, 0, 0.6);
+}
+
+/* Departing tomorrow */
+.pitch[data-pitch-state="departing-tomorrow"] {
+    background-color: rgba(255, 0, 0, 0.6);
+}
+
+/* Departing in two days */
+.pitch[data-pitch-state="departing-two"] {
+    background-color: rgba(255, 105, 180, 0.85);
+}
+
+/* Departing in three or more days */
+.pitch[data-pitch-state="departing-late"] {
+    background-color: rgba(0, 0, 255, 0.4);
+}
+
+/* Occupied tomorrow (striped) */
+.pitch[data-pitch-state="upcoming-next-day"] {
+    background: repeating-linear-gradient(
+        45deg,
+        #add8e6,
+        #add8e6  10px,
+        #60a5fa  10px,
+        #60a5fa  20px
+    );
+}
+
+/* Booking conflict */
+.pitch[data-pitch-state="overlap"] {
+    background-color: purple !important;
+    color: white !important;
+}
+
+/* Length-filter highlight (applied on top of any state) */
+.pitch--highlight {
+    background-color: yellow !important;
+    border: 3px solid #d4ac00 !important;
+}
+
+/* ── Client info panel ──────────────────────────────────────── */
+#clientInfo {
+    /* Sits in .side-stack, right under the availability table: normal flow, no offsets. */
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid #000;
+    border-radius: 4px;
+    box-sizing: border-box;
+    width: 100%;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+#clientInfo:not([hidden]) {
+    display: block;
+}
+
+.res-info {
+    margin-bottom: 8px;
+}
+
+/* ── Navigation buttons ─────────────────────────────────────── */
+.action-buttons {
+    margin-bottom: 4px;
+}
+
+.nav-btn {
+    padding: 4px 8px;
+    margin-right: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.btn-registrati            { background-color: #4caf50; color: #fff; }
+.btn-mappa                 { background-color: orange;  color: #fff; }
+.btn-stanziali             { background-color: #fed000; color: #000; }
+.btn-prenotazioni          { background-color: #007bff; color: #fff; }
+.btn-rimessaggi            { background-color: #932093; color: #fff; }
+.btn-usciti                { background-color: #dc3545; color: #fff; }
+.btn-nuova-registrazione   { background-color: #4caf50; color: #fff; }
+.btn-nuova-prenotazione    { background-color: #007bff; color: #fff; }
+.btn-nuovo-stanziale       { background-color: #fed000; color: #000; }
+.btn-nuovo-rimessaggio     { background-color: #932093; color: #fff; }
+
+.right-aligned-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1px;
+    margin-bottom: 15px;
+    margin-top: -41px;
+    margin-left: 1000px;
+}
+
+/* ── Filter panel ───────────────────────────────────────────── */
+.filter-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 20px;
+    margin-top: 10px;
+}
+
+#dateTimePicker {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 16px;
+    line-height: 1.5;
+    width: 100%;
+    max-width: 250px;
+    background-color: #f8f8f8;
+    color: #333;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    margin-right: 350px;
+}
+
+#dateTimePicker:focus {
+    border-color: #4a90e2;
+    outline: none;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1),
+                0 0 8px rgba(74, 144, 226, 0.5);
+}
+
+.checkbox-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 0;
+}
+
+.checkbox-container label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.checkbox-container input[type="checkbox"] {
+    transform: scale(2);
+    margin: 8px;
+    cursor: pointer;
+}
+
+.checkbox-container input[type="checkbox"]:focus {
+    outline: 2px solid #4a90e2;
+}
+
+.pitch-count {
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* ── "Alloca piazzole": one extra engine run, now (under "Piazzole libere") ─────── */
+.engine-box {
+    margin-bottom: 6px;
+}
+
+.engine-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.engine-run {
+    padding: 5px 12px;
+    border: 1px solid #c66900;
+    border-radius: 8px;
+    background: #fb8c00;
+    color: #1a1a1a;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.engine-run:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+/* Check mark / cross next to the button. Invisible until a run ends; the animation keeps it solid for the
+   first 3 s of 5, then dissolves it. mappa_engine.js removes it from the page when the 5 s are over. */
+.engine-result {
+    min-width: 1em;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0;
+}
+
+.engine-result--ok   { color: #2e7d32; }
+.engine-result--fail { color: #b00020; }
+
+.engine-result--show {
+    animation: engine-fade 5s linear forwards;
+}
+
+@keyframes engine-fade {
+    0%, 60% { opacity: 1; }
+    100%    { opacity: 0; }
+}
+
+.engine-message {
+    min-height: 1.2em;
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #555;
+    max-width: 330px;
+}
+
+.engine-message--error {
+    color: #b00020;
+    font-weight: 600;
+}
+
+/* ── Frozen pitches (kept out of the automatic assignment) ──── */
+
+/* Tab on the right edge that opens the sidebar */
+.freeze-toggle {
+    position: fixed;
+    top: 120px;
+    right: 0;
+    z-index: 1200;
+    padding: 10px 12px;
+    border: 1px solid #7a0016;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    background: #b00020;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.freeze-count {
+    display: inline-block;
+    min-width: 20px;
+    margin-left: 4px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: #fff;
+    color: #b00020;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* While the sidebar is open the tab moves to its left edge, so it never covers the panel text */
+.freeze-toggle[aria-expanded="true"] {
+    right: 320px;
+}
+
+/* Sidebar */
+.freeze-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1100;
+    width: 320px;
+    box-sizing: border-box;
+    padding: 16px 16px 16px 20px;
+    overflow-y: auto;
+    background: #fff;
+    border-left: 2px solid #b00020;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.freeze-panel[hidden] {
+    display: none;
+}
+
+.freeze-panel h2 {
+    margin: 0 0 8px;
+    padding-right: 90px;   /* leave room for the tab above it */
+    font-size: 17px;
+}
+
+.freeze-panel h3 {
+    margin: 18px 0 8px;
+    font-size: 15px;
+}
+
+.freeze-help {
+    margin: 0 0 12px;
+    color: #444;
+}
+
+.freeze-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.freeze-form input[type="number"],
+.freeze-form input[type="date"],
+.freeze-form input[type="time"],
+.freeze-form input[type="text"] {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 3px;
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.freeze-form .freeze-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+}
+
+.freeze-submit {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #b00020;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.freeze-submit:disabled,
+.freeze-remove:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.freeze-message {
+    min-height: 1.4em;
+    margin: 8px 0 0;
+    color: #1b5e20;
+}
+
+.freeze-message--error,
+.freeze-error {
+    color: #b00020;
+    font-weight: 600;
+}
+
+.freeze-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.freeze-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 6px;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;          /* the whole row is clickable: it selects the entry */
+    user-select: none;        /* a double click must not highlight the text */
+}
+
+.freeze-item:hover {
+    background: #f3f7fd;
+}
+
+/* Selected row (click it): same blue as the selected pitches of the picker above. */
+.freeze-item--selected,
+.freeze-item--selected:hover {
+    background: #dbe9ff;
+    box-shadow: inset 0 0 0 2px #1565c0;
+}
+
+.freeze-item:focus-visible {
+    outline: 2px solid #1565c0;
+    outline-offset: -2px;
+}
+
+.freeze-item--expired {
+    color: #777;
+}
+
+/* Text takes the free width, so "Riattiva" sits on the right. min-width: 0 lets long notes wrap. */
+.freeze-item-text {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Bulk bar above the list */
+.freeze-bulk {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* `hidden` is overridden by display:flex above unless we restore it explicitly. */
+.freeze-bulk[hidden] {
+    display: none;
+}
+
+.freeze-bulk .freeze-link {
+    margin: 0;   /* the default margin of .freeze-link is made for the picker */
+}
+
+.freeze-item-note {
+    color: #555;
+    font-style: italic;
+    word-break: break-word;
+}
+
+.freeze-badge {
+    color: #777;
+}
+
+.freeze-remove {
+    flex: none;
+    padding: 4px 8px;
+    border: 1px solid #b00020;
+    border-radius: 6px;
+    background: #fff;
+    color: #b00020;
+    cursor: pointer;
+}
+
+.freeze-empty {
+    color: #666;
+}
+
+
+/* Pitch picker: collapsible grid of numbered chips, several can be selected */
+.freeze-field {
+    margin-bottom: 8px;
+}
+
+.freeze-field-label {
+    display: block;
+    margin-bottom: 3px;
+    font-weight: 600;
+}
+
+.freeze-picker {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.freeze-picker summary {
+    padding: 6px 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.freeze-picker[open] summary {
+    border-bottom: 1px solid #ddd;
+}
+
+.freeze-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    padding: 8px;
+}
+
+.freeze-opt {
+    position: relative;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* The real checkbox stays in the page (keyboard and screen readers) but is not drawn;
+   the span next to it is the visible chip. */
+.freeze-opt input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+}
+
+.freeze-opt span {
+    display: block;
+    padding: 4px 0;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #f5f5f5;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Status of a pitch (set by mappa_freeze.js in data-rules). Nothing is disabled: rules layer on one pitch.
+   red = one rule; red and orange split along the diagonal = two or more rules. */
+.freeze-opt[data-rules="one"] span {
+    border-color: #7d0017;
+    background: #b00020;
+    color: #fff;
+}
+
+.freeze-opt[data-rules="multi"] span {
+    border-color: #7d0017;
+    background: linear-gradient(to bottom right, #b00020 50%, #e65100 50%);
+    color: #fff;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Selected: a blue ring on top of whatever the pitch already shows (a red chip stays red). */
+.freeze-opt input:checked + span {
+    box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px #1565c0;
+    font-weight: 700;
+}
+
+.freeze-opt[data-rules="none"] input:checked + span,
+.freeze-days .freeze-opt input:checked + span {
+    border-color: #1565c0;
+    background: #dbe9ff;
+    color: #0d3a7a;
+}
+
+.freeze-opt input:focus-visible + span {
+    outline: 2px solid #4a90e2;
+    outline-offset: 1px;
+}
+
+.freeze-link {
+    margin: 0 8px 8px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #b00020;
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+
+/* Weekly repeat: weekday chips (same look as the pitch chips) and the two time boxes */
+.freeze-repeat-box {
+    margin-top: 6px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.freeze-repeat-box[hidden],
+.freeze-hours[hidden] {
+    display: none;
+}
+
+.freeze-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.freeze-hours {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.freeze-repeat-help {
+    margin: 8px 0 0;
+    font-size: 12px;
+}
+
+.freeze-item-repeat {
+    color: #b00020;
+    font-weight: 600;
+}
+
+
+/* Legend under the pitch grid */
+.freeze-legend {
+    margin: 0;
+    padding: 0 8px 6px;
+    font-size: 12px;
+    color: #444;
+}
+
+.freeze-swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin: 0 2px 0 8px;
+    vertical-align: -2px;
+    border: 1px solid #7d0017;
+    border-radius: 3px;
+}
+
+.freeze-swatch:first-child {
+    margin-left: 0;
+}
+
+.freeze-swatch--one {
+    background: #b00020;
+}
+
+.freeze-swatch--multi {
+    background: linear-gradient(to bottom right, #b00020 50%, #e65100 50%);
+}
+
+.freeze-swatch--pick {
+    border-color: #1565c0;
+    background: #dbe9ff;
+    box-shadow: 0 0 0 1px #1565c0;
+}
+
+/* ── Available pitches by length (under column 7) ───────────
+   .side-stack is absolute, like .column_seven, so it sits in the empty area right of column 6 without pushing the
+   columns. Coordinates are measured from #campingMap (position: relative). It holds the availability table and,
+   below it, the client info box (#clientInfo). */
+.side-stack {
+    position: absolute;
+    top: 460px;   /* was 485: 25 px higher so the client box clears the bottom edge of the map (overflow-y: hidden) */
+    left: 875px;
+    width: 300px;
+}
+
+.availability {
+    width: 100%;
+    padding: 8px 12px;
+    background: #fff;
+    border: 2px solid orange;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.availability h2 {
+    margin: 0 0 2px;
+    font-size: 16px;
+}
+
+.avail-moment {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: #555;
+}
+
+.avail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.avail-table th,
+.avail-table td {
+    padding: 4px 8px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.avail-table td {
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Row colour = what is left of that length */
+.avail-row--few  { background-color: rgba(255, 165, 0, 0.25); }
+.avail-row--none { background-color: rgba(255, 0, 0, 0.25); }
