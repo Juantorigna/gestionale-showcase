@@ -7,6 +7,9 @@ campsite. Business name, domain, server paths and all credentials are replaced b
 placeholders; guest data in the dev tooling is synthetic. It has no connection to
 the production deployment.
 
+Published for viewing only, with the employer's written permission. All rights
+reserved: see `LICENSE`.
+
 ## Conventions
 
 - Italian is used in UI text and error messages; code comments are in English.
